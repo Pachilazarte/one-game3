@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE | Descubrí Tu Poder</title>
+  <link rel="icon" href="img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-c6 min-h-screen overflow-x-hidden">
+
+  <!-- ===================== SCREEN: HOME ===================== -->
+  <div id="screen-home" class="screen active">
+
+    <!-- Dot pattern overlay -->
+    <div class="dots-bg"></div>
+
+    <!-- Header -->
+    <header class="relative z-10 flex items-center justify-between px-6 pt-6 pb-2">
+      <img src="img/one-logocolor.png" alt="ONE" class="h-10 md:h-14" />
+      <img src="img/escencial-logoblanco.png" alt="Escencial" class="h-7 md:h-9 opacity-80" />
+    </header>
+
+    <!-- Hero -->
+    <div class="relative z-10 text-center px-4 pt-6 pb-4">
+      <p class="text-c5 font-nunito font-800 tracking-widest uppercase text-sm mb-1">¿Quién sos realmente?</p>
+      <h1 class="font-bangers text-c1 leading-none" style="font-size: clamp(3.5rem, 10vw, 7rem);">
+        DESCUBRÍ
+        <span class="block text-c2" style="text-shadow: 4px 4px 0 #FBBE00;">TU PODER</span>
+      </h1>
+      <p class="text-c1 font-nunito text-base md:text-lg opacity-70 mt-2">Elegí tu test y descubrí qué héroe o heroína llevás dentro</p>
+    </div>
+
+    <!-- Test Cards -->
+    <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto px-5 py-6">
+
+      <!-- Card 1: Superpoderes -->
+      <div class="test-card" data-test="1" onclick="startTest(1)">
+        <div class="card-glow" style="--glow: #F23A7A;"></div>
+        <div class="card-inner" style="--card-accent: #F23A7A;">
+          <div class="card-badge" style="background: #F23A7A;">TEST 01</div>
+          <div class="card-icon">⚡</div>
+          <h2 class="card-title">Super&shy;poderes</h2>
+          <p class="card-desc">Descubrí qué habilidad especial define tu psicología</p>
+          <div class="card-tags">
+            <span>Unisex</span>
+            <span>10 preguntas</span>
+          </div>
+          <div class="card-btn" style="background:#F23A7A;">¡Empezar!</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Marvel -->
+      <div class="test-card" data-test="2" onclick="startTest(2)">
+        <div class="card-glow" style="--glow: #2AB0C9;"></div>
+        <div class="card-inner" style="--card-accent: #2AB0C9;">
+          <div class="card-badge" style="background: #2AB0C9;">TEST 02</div>
+          <div class="card-icon">🛡️</div>
+          <h2 class="card-title">Héroe Marvel</h2>
+          <p class="card-desc">¿Con qué héroe de la Casa de las Ideas te identificás?</p>
+          <div class="card-tags">
+            <span>Masculino</span>
+            <span>10 preguntas</span>
+          </div>
+          <div class="card-btn" style="background:#2AB0C9;">¡Empezar!</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Disney -->
+      <div class="test-card" data-test="3" onclick="startTest(3)">
+        <div class="card-glow" style="--glow: #FBBE00;"></div>
+        <div class="card-inner" style="--card-accent: #FBBE00;">
+          <div class="card-badge" style="background: #FBBE00; color: #414D71;">TEST 03</div>
+          <div class="card-icon">👑</div>
+          <h2 class="card-title">Princesa Disney</h2>
+          <p class="card-desc">Conocé qué princesa moderna refleja tu esencia</p>
+          <div class="card-tags">
+            <span>Femenino</span>
+            <span>10 preguntas</span>
+          </div>
+          <div class="card-btn" style="background:#FBBE00; color:#414D71;">¡Empezar!</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center pb-6">
+      <p class="text-c1 opacity-30 font-nunito text-xs">© 2025 ONE Escencial · Plataforma de Evaluación</p>
+    </footer>
+  </div>
+
+  <!-- ===================== SCREEN: TEST ===================== -->
+  <div id="screen-test" class="screen">
+    <div class="dots-bg"></div>
+
+    <!-- Test Header -->
+    <div class="relative z-10 flex items-center justify-between px-5 pt-5 pb-3">
+      <button onclick="goHome()" class="back-btn">
+        <span>←</span> Volver
+      </button>
+      <img src="img/one-iconocolor.png" alt="ONE" class="h-8 opacity-80" />
+    </div>
+
+    <!-- Progress bar -->
+    <div class="relative z-10 px-5 mb-6">
+      <div class="flex items-center justify-between mb-2">
+        <span id="test-label" class="text-c5 font-nunito font-700 text-sm tracking-widest uppercase"></span>
+        <span id="q-counter" class="text-c1 font-nunito font-700 text-sm opacity-60"></span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <!-- Dots -->
+      <div id="progress-dots" class="flex gap-1 mt-2"></div>
+    </div>
+
+    <!-- Question Area -->
+    <div class="relative z-10 max-w-2xl mx-auto px-5" id="question-area">
+      <div id="question-card" class="question-card">
+        <p id="question-text" class="font-bangers text-c1 leading-tight mb-8"
+           style="font-size: clamp(1.5rem, 4vw, 2.4rem);"></p>
+        <div id="options-grid" class="grid grid-cols-1 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN: RESULT ===================== -->
+  <div id="screen-result" class="screen">
+    <div class="dots-bg"></div>
+
+    <div class="relative z-10 flex items-center justify-between px-5 pt-5 pb-3">
+      <img src="img/one-logocolor.png" alt="ONE" class="h-10" />
+      <img src="img/escencial-logoblanco.png" alt="Escencial" class="h-7 opacity-70" />
+    </div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-5 pb-10">
+
+      <!-- Congrats banner -->
+      <div class="text-center mb-6">
+        <p class="font-bangers text-c3 tracking-widest text-2xl mb-1">¡TU RESULTADO ES!</p>
+        <h2 id="result-name" class="font-bangers text-c1 leading-none" style="font-size: clamp(2rem, 8vw, 4rem); text-shadow: 3px 3px 0 var(--result-color, #F23A7A);"></h2>
+      </div>
+
+      <!-- Result Image – normalized frame forces all sizes to the same box -->
+      <div class="result-image-wrap">
+        <div class="result-image-glow"></div>
+        <div class="result-image-frame">
+          <img id="result-image" src="" alt="Resultado" class="result-image" />
+        </div>
+      </div>
+
+      <!-- Result description -->
+      <div id="result-description" class="result-desc-box"></div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 mt-6">
+        <button onclick="restartTest()" class="action-btn flex-1" style="background: var(--result-color, #F23A7A);">
+          🔄 Repetir test
+        </button>
+        <button onclick="goHome()" class="action-btn flex-1" style="background: #414D71; border: 2px solid #FEFEFE33;">
+          🏠 Elegir otro test
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
